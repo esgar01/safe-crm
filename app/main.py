@@ -28,3 +28,12 @@ async def leads(request: Request):
             "leads": lista
         }
     )
+
+@app.get("/leads/new", response_class=HTMLResponse)
+async def new_lead(request: Request):
+
+    return templates.TemplateResponse(
+        request=request,
+        name="new_lead.html",
+        context={}
+    )

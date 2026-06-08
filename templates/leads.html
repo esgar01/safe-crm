@@ -1,78 +1,24 @@
-<!DOCTYPE html>
+{% extends "base.html" %}
 
-<html>
+{% block content %}
 
-<head>
+<div class="card shadow">
 
-<title>Prospectos</title>
+<div class="card-body">
 
-<style>
+<h3>Prospectos</h3>
 
-body{
+<a href="/leads/new" class="btn btn-primary">
 
-font-family:Arial;
+Nuevo Prospecto
 
-margin:40px;
+</a>
 
-background:#f4f4f4;
+<hr>
 
-}
+<table class="table table-hover">
 
-.card{
-
-background:white;
-
-padding:30px;
-
-border-radius:10px;
-
-}
-
-table{
-
-width:100%;
-
-border-collapse:collapse;
-
-}
-
-th,td{
-
-padding:10px;
-
-border-bottom:1px solid #ddd;
-
-text-align:left;
-
-}
-
-button{
-
-padding:10px;
-
-}
-
-</style>
-
-</head>
-
-<body>
-
-<div class="card">
-
-<h1>SAFE CRM</h1>
-
-<h2>Prospectos</h2>
-
-<button>
-
-+ Nuevo Prospecto
-
-</button>
-
-<br><br>
-
-<table>
+<thead>
 
 <tr>
 
@@ -85,6 +31,10 @@ padding:10px;
 <th>Valor</th>
 
 </tr>
+
+</thead>
+
+<tbody>
 
 {% for lead in leads %}
 
@@ -102,16 +52,22 @@ padding:10px;
 
 {% endfor %}
 
+</tbody>
+
 </table>
 
 {% if leads|length == 0 %}
 
-<p>No hay prospectos registrados.</p>
+<div class="alert alert-info">
+
+No hay prospectos registrados.
+
+</div>
 
 {% endif %}
 
 </div>
 
-</body>
+</div>
 
-</html>
+{% endblock %}
