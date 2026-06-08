@@ -1,13 +1,30 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.responses import HTMLResponse
+from fastapi.templating import Jinja2Templates
 
-app = FastAPI(
-    title="SAFE CRM",
-    description="CRM para SAFE Agency",
-    version="0.1"
-)
+app = FastAPI()
 
-@app.get("/")
-def home():
-    return {
-        "message": "Bienvenido a SAFE CRM"
-    }
+templates = Jinja2Templates(directory="templates")
+
+
+@app.get("/", response_class=HTMLResponse)
+async def dashboard(request: Request):
+    return templates.TemplateResponse(
+        request=request,
+        name="base.html",
+        context={}
+    )
+
+
+@app.get("/leads", response_class=HTMLResponse)
+async def leads(request: Request):
+
+    lista = []
+
+    return templates.TemplateResponse(
+        request=request,
+        name="leads.html",
+        context={
+            "leads": lista
+        }
+    )
