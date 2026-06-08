@@ -1,39 +1,15 @@
-from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse
-from fastapi.templating import Jinja2Templates
+from fastapi import FastAPI
+from app.database import engine
+from app.models import Base
+from app.routers import leads
+from app.routers import dashboard
 
-app = FastAPI()
+Base.metadata.create_all(bind=engine)
 
-templates = Jinja2Templates(directory="templates")
+app = FastAPI(
+    title="SAFE CRM",
+    version="0.1"
+)
 
-
-@app.get("/", response_class=HTMLResponse)
-async def dashboard(request: Request):
-    return templates.TemplateResponse(
-        request=request,
-        name="base.html",
-        context={}
-    )
-
-
-@app.get("/leads", response_class=HTMLResponse)
-async def leads(request: Request):
-
-    lista = []
-
-    return templates.TemplateResponse(
-        request=request,
-        name="leads.html",
-        context={
-            "leads": lista
-        }
-    )
-
-@app.get("/leads/new", response_class=HTMLResponse)
-async def new_lead(request: Request):
-
-    return templates.TemplateResponse(
-        request=request,
-        name="new_lead.html",
-        context={}
-    )
+app.include_router(dashboard.router)
+app.include_router(leads.router)
